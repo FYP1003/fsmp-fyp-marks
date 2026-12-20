@@ -1,5 +1,5 @@
 import type { Role } from '../engine/types';
-import { reminderLink, unlock } from '../store/actions';
+import { openMail, reminderLink, unlock } from '../store/actions';
 import { assessments, assessorOf, compileStudent, initOf, pastDue, pendingFor, profiles, settings, statusOf, studentById, students } from '../store/store';
 import { Chip, RoleChip, fmtDate, go } from '../ui/primitives';
 
@@ -45,7 +45,7 @@ export function AdminOverview() {
         <div class="tablewrap"><table><thead><tr><th>Lecturer</th><th class="num">Submitted</th><th style="min-width:140px"></th><th>Pending</th><th></th></tr></thead><tbody>
           {byL.map(({ u, p, all }) => <tr key={u.id}><td><b>{u.name}</b></td><td class="num">{all - p.length} / {all}</td><td><div class="bar"><i style={{ width: (all ? (all - p.length) / all * 100 : 0) + '%' }} /></div></td>
             <td class="small">{p.map(({ s, r }) => `${r} ${s.name.split(' ')[0]}`).join(', ')}</td>
-            <td>{p.length ? <a class="sm" style="padding:4px 9px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:inherit" href={reminderLink(u.id)} target="_blank" rel="noopener">✉ Remind</a> : <Chip kind="submitted">Done</Chip>}</td></tr>)}
+            <td>{p.length ? <button class="sm" onClick={() => openMail(reminderLink(u.id))}>✉ Remind</button> : <Chip kind="submitted">Done</Chip>}</td></tr>)}
         </tbody></table></div></div>
     </div>
   );
