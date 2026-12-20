@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { avgSetOf, compPct, compRaw, fmt2, isDefaultAvg, markValue, sumNZ } from '../engine/compile';
 import { LPPA, MASTER_LABEL, ROLE_COMPS } from '../engine/rubric';
 import type { Role, Student } from '../engine/types';
-import { ROLE_LABEL, e3Mail } from '../store/actions';
+import { ROLE_LABEL, e3Mail, openMail } from '../store/actions';
 import { assessmentOf, assessorOf, compileStudent, comps, initOf, isAdmin, me, nameOf, notify, profiles, rubric, saveStudent, settings, statusOf, studentById, toast } from '../store/store';
 import { Chip, RoleChip, StatusChip, closeModal, confirmDialog, go, openModal } from '../ui/primitives';
 import { Logos } from './Login';
@@ -94,7 +94,7 @@ function E3Form({ s }: { s: Student }) {
     const normalized = avgSet.length && avgSet.slice().sort().join(',') !== 'E1,E2,SV' ? avgSet : null;
     if (!(await saveStudent({ ...s, e3: next, avgSet: normalized }))) return;
     closeModal();
-    if (next && next !== prev) { await notify(next, 'e3', s.id); window.open(e3Mail({ ...s, e3: next }), '_self'); }
+    if (next && next !== prev) { await notify(next, 'e3', s.id); openMail(e3Mail({ ...s, e3: next })); }
     toast(next ? 'Examiner 3 appointed.' : 'Examiner 3 removed.', 'ok');
   }
   return (

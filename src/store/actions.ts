@@ -3,8 +3,13 @@ import { assessmentOf, assessorOf, me, nameOf, notify, nowIso, pendingFor, profi
 
 export const ROLE_LABEL: Record<Role, string> = { SV: 'Supervisor', E1: 'Examiner 1', E2: 'Examiner 2', E3: 'Examiner 3' };
 
+/** Outlook on the web (Microsoft 365, which UMS uses) compose link: opens a ready-filled draft in a new tab on any device. */
 export function mailto(to: string, subject: string, body: string) {
-  return `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+export function openMail(url: string) {
+  const w = window.open(url, '_blank', 'noopener');
+  if (!w) toast('Your browser blocked the Outlook window. Allow pop-ups for this site and try again.', 'error');
 }
 
 /** Create the draft row for an assessor if none exists yet. */
@@ -45,7 +50,7 @@ export async function requestExaminers(s: Student) {
   toast(targets.length ? 'Reminder sent in the app.' : 'All examiners have submitted.', 'ok');
   if (emails) {
     const body = `Dear colleague,\n\nA gentle reminder that the FYP2 (NN00306) assessment for the student below is still pending in Nutrition FYP2 Marks:\n\n${s.name} (${s.matric})\n${s.title}\n\nThank you.\n${me.value?.name}`;
-    window.open(mailto(emails, `FYP2 NN00306 assessment reminder: ${s.name}`, body), '_self');
+    openMail(mailto(emails, `FYP2 NN00306 assessment reminder: ${s.name}`, body));
   }
 }
 

@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import type { Student } from '../engine/types';
-import { vivaMail } from '../store/actions';
+import { openMail, vivaMail } from '../store/actions';
 import { deleteStudent, initOf, notify, profiles, saveStudent, saveStudents, students, toast, uid } from '../store/store';
 import { Chip, closeModal, confirmDialog, go, openModal } from '../ui/primitives';
 
@@ -178,7 +178,7 @@ export function AdminViva() {
   }
   async function notifyPanel(s: Student) {
     for (const id of [s.sv, s.e1, s.e2, s.e3]) if (id) await notify(id, 'viva', s.id);
-    window.open(vivaMail(s), '_self');
+    openMail(vivaMail(s));
   }
   const dirtyCount = Object.keys(draft).length;
   return (
